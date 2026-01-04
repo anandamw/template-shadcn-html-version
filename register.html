@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - Acme Inc.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              background: "#09090b",
+              surface: "#18181b",
+              border: "#27272a",
+              primary: "#fafafa",
+              muted: "#a1a1aa",
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body
+    class="bg-background text-primary min-h-screen flex items-center justify-center p-4"
+  >
+    <div class="w-full max-w-[450px] mx-auto">
+      <div class="flex flex-col space-y-2 text-center mb-6">
+        <h1 class="text-2xl font-semibold tracking-tight">Create an account</h1>
+        <p class="text-sm text-muted">Enter your information to get started</p>
+      </div>
+
+      <div
+        class="border border-border rounded-xl p-6 sm:p-8 bg-background shadow-sm"
+      >
+        <form class="space-y-4">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="space-y-2">
+              <label for="firstname" class="text-sm font-medium leading-none"
+                >First name</label
+              >
+              <input
+                type="text"
+                id="firstname"
+                placeholder="John"
+                class="flex h-10 w-full rounded-md border border-border bg-transparent px-3 py-2 text-sm placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-white focus:border-transparent transition"
+              />
+            </div>
+            <div class="space-y-2">
+              <label for="lastname" class="text-sm font-medium leading-none"
+                >Last name</label
+              >
+              <input
+                type="text"
+                id="lastname"
+                placeholder="Doe"
+                class="flex h-10 w-full rounded-md border border-border bg-transparent px-3 py-2 text-sm placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-white focus:border-transparent transition"
+              />
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label for="email" class="text-sm font-medium leading-none"
+              >Email</label
+            >
+            <input
+              type="email"
+              id="email"
+              placeholder="m@example.com"
+              class="flex h-10 w-full rounded-md border border-border bg-transparent px-3 py-2 text-sm placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-white focus:border-transparent transition"
+            />
+          </div>
+
+          <div class="space-y-2">
+            <label for="password" class="text-sm font-medium leading-none"
+              >Password</label
+            >
+            <input
+              type="password"
+              id="password"
+              class="flex h-10 w-full rounded-md border border-border bg-transparent px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-white focus:border-transparent transition"
+            />
+            <p class="text-[0.8rem] text-muted">
+              Must be at least 8 characters long
+            </p>
+          </div>
+
+          <button
+            type="submit"
+            class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none bg-white text-black hover:bg-white/90 h-10 px-4 py-2 w-full mt-2 font-semibold"
+          >
+            Create account
+          </button>
+        </form>
+
+        <div class="relative my-6">
+          <div class="absolute inset-0 flex items-center">
+            <span class="w-full border-t border-border"></span>
+          </div>
+          <div class="relative flex justify-center text-xs uppercase">
+            <span class="bg-background px-2 text-muted">Or continue with</span>
+          </div>
+        </div>
+
+        <button
+          class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border border-border bg-transparent hover:bg-surface h-10 px-4 py-2 w-full gap-2"
+        >
+          <i data-lucide="github" class="w-4 h-4"></i>
+          Github
+        </button>
+
+        <p class="px-8 text-center text-sm text-muted mt-6">
+          Already have an account?
+          <a
+            href="login.html"
+            class="underline underline-offset-4 hover:text-primary"
+            >Login</a
+          >
+        </p>
+      </div>
+    </div>
+
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>

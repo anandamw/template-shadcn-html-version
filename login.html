@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Acme Inc.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: "#09090b",
+                        surface: "#18181b",
+                        border: "#27272a",
+                        primary: "#fafafa",
+                        muted: "#a1a1aa",
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-background text-primary min-h-screen flex items-center justify-center p-4">
+
+    <div class="w-full max-w-[400px] mx-auto">
+        
+        <div class="flex justify-center mb-8 md:hidden">
+            <div class="flex items-center gap-2 font-semibold">
+                <div class="w-6 h-6 bg-white rounded-full flex items-center justify-center text-black text-xs">A</div>
+                <span>Acme Inc.</span>
+            </div>
+        </div>
+
+        <div class="border border-border rounded-xl p-6 sm:p-8 bg-background shadow-sm">
+            
+            <div class="flex flex-col space-y-2 text-center mb-6">
+                <h1 class="text-2xl font-semibold tracking-tight">Login to your account</h1>
+                <p class="text-sm text-muted">Enter your email below to login</p>
+            </div>
+
+            <form class="space-y-4" action="dashboard.html">
+                <div class="space-y-2">
+                    <label for="email" class="text-sm font-medium leading-none">Email</label>
+                    <input type="email" id="email" placeholder="m@example.com" class="flex h-10 w-full rounded-md border border-border bg-transparent px-3 py-2 text-sm placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-white focus:border-transparent transition">
+                </div>
+
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label for="password" class="text-sm font-medium leading-none">Password</label>
+                        <a href="#" class="text-sm text-muted hover:text-primary hover:underline">Forgot password?</a>
+                    </div>
+                    <input type="password" id="password" class="flex h-10 w-full rounded-md border border-border bg-transparent px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-white focus:border-transparent transition">
+                </div>
+
+                <button type="submit" class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none bg-white text-black hover:bg-white/90 h-10 px-4 py-2 w-full mt-2 font-semibold">
+                    Login
+                </button>
+            </form>
+
+            <div class="relative my-6">
+                <div class="absolute inset-0 flex items-center">
+                    <span class="w-full border-t border-border"></span>
+                </div>
+                <div class="relative flex justify-center text-xs uppercase">
+                    <span class="bg-background px-2 text-muted">Or continue with</span>
+                </div>
+            </div>
+
+            <button class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border border-border bg-transparent hover:bg-surface h-10 px-4 py-2 w-full gap-2">
+                <svg class="h-4 w-4" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"></path>
+                </svg>
+                Google
+            </button>
+            <button class="mt-2 inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border border-border bg-transparent hover:bg-surface h-10 px-4 py-2 w-full gap-2">
+                <i data-lucide="github" class="w-4 h-4"></i>
+                Github
+            </button>
+
+            <p class="px-8 text-center text-sm text-muted mt-6">
+                Don't have an account? 
+                <a href="register.html" class="underline underline-offset-4 hover:text-primary">Sign up</a>
+            </p>
+        </div>
+        
+        <p class="text-center text-xs text-muted mt-6 px-4">
+            By clicking continue, you agree to our <a href="#" class="underline hover:text-primary">Terms of Service</a> and <a href="#" class="underline hover:text-primary">Privacy Policy</a>.
+        </p>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

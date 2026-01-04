@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Breadcrumbs - Acme Inc.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              background: "var(--background)",
+              surface: "var(--surface)",
+              border: "var(--border)",
+              primary: "var(--primary)",
+              muted: "var(--muted)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        --background: #ffffff;
+        --surface: #f4f4f5;
+        --border: #e4e4e7;
+        --primary: #09090b;
+        --muted: #71717a;
+      }
+      .dark {
+        --background: #09090b;
+        --surface: #18181b;
+        --border: #27272a;
+        --primary: #fafafa;
+        --muted: #a1a1aa;
+      }
+    </style>
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body class="bg-background text-primary p-10 space-y-10">
+    <div>
+      <h3 class="text-lg font-bold mb-4">1. Slash Style (Default)</h3>
+
+      <nav aria-label="Breadcrumb">
+        <ol class="flex items-center gap-2 text-sm text-muted">
+          <li>
+            <a href="#" class="transition-colors hover:text-primary"
+              >Dashboard</a
+            >
+          </li>
+
+          <li class="select-none text-muted/50">/</li>
+
+          <li>
+            <a href="#" class="transition-colors hover:text-primary"
+              >User Management</a
+            >
+          </li>
+
+          <li class="select-none text-muted/50">/</li>
+
+          <li>
+            <span class="font-medium text-primary">Create</span>
+          </li>
+        </ol>
+      </nav>
+    </div>
+
+    <div>
+      <h3 class="text-lg font-bold mb-4">2. Chevron Style</h3>
+
+      <nav aria-label="Breadcrumb">
+        <ol class="flex items-center gap-1.5 text-sm text-muted">
+          <li>
+            <a
+              href="#"
+              class="flex items-center gap-1.5 transition-colors hover:text-primary"
+            >
+              <i data-lucide="home" class="w-4 h-4"></i>
+            </a>
+          </li>
+
+          <li class="text-muted/50">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </li>
+
+          <li>
+            <a href="#" class="transition-colors hover:text-primary"
+              >Settings</a
+            >
+          </li>
+
+          <li class="text-muted/50">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </li>
+
+          <li>
+            <span class="font-medium text-primary">Profile</span>
+          </li>
+        </ol>
+      </nav>
+    </div>
+
+    <div>
+      <h3 class="text-lg font-bold mb-4">3. Implementation Example</h3>
+
+      <div class="flex flex-col gap-1">
+        <nav aria-label="Breadcrumb" class="mb-1">
+          <ol
+            class="flex items-center gap-2 text-xs text-muted uppercase tracking-wider font-semibold"
+          >
+            <li><a href="#" class="hover:text-primary">App</a></li>
+            <li class="select-none">/</li>
+            <li><a href="#" class="hover:text-primary">Products</a></li>
+            <li class="select-none">/</li>
+            <li class="text-primary">Edit #1234</li>
+          </ol>
+        </nav>
+
+        <h1 class="text-2xl font-bold tracking-tight">Edit Product</h1>
+        <p class="text-muted text-sm">Update product details and pricing.</p>
+      </div>
+    </div>
+
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>

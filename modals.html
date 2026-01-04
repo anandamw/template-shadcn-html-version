@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modals - Acme Inc.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              // CSS Variables untuk fitur Ganti Tema
+              background: "var(--background)",
+              surface: "var(--surface)",
+              border: "var(--border)",
+              primary: "var(--primary)",
+              muted: "var(--muted)",
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+      /* --- THEME VARIABLES --- */
+      :root {
+        /* Light Mode */
+        --background: #ffffff;
+        --surface: #f4f4f5;
+        --border: #e4e4e7;
+        --primary: #09090b;
+        --muted: #71717a;
+      }
+      .dark {
+        /* Dark Mode */
+        --background: #09090b;
+        --surface: #18181b;
+        --border: #27272a;
+        --primary: #fafafa;
+        --muted: #a1a1aa;
+      }
+
+      /* --- DROPDOWN ANIMATION --- */
+      .dropdown-content {
+        transform-origin: top right;
+        transition: all 0.1s ease-out;
+        transform: scale(0.95);
+        opacity: 0;
+        pointer-events: none;
+      }
+      .dropdown-content.show {
+        transform: scale(1);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      /* --- MODAL ANIMATIONS --- */
+      /* Backdrop Fade */
+      .modal-backdrop {
+        transition: opacity 0.2s ease-in-out;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .modal-backdrop.show {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      /* Modal Content Zoom/Slide */
+      .modal-content {
+        transition: all 0.2s ease-in-out;
+        transform: translate(-50%, -48%) scale(0.96);
+        opacity: 0;
+      }
+      .modal-content.show {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background text-primary font-sans antialiased h-screen flex overflow-hidden transition-colors duration-300"
+  >
+    <div
+      id="sidebar-overlay"
+      class="fixed inset-0 bg-black/80 z-40 hidden lg:hidden glass"
+      onclick="toggleSidebar()"
+    ></div>
+
+    <aside
+      id="sidebar"
+      class="fixed inset-y-0 left-0 z-50 w-64 bg-background border-r border-border flex flex-col transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-300 h-full"
+    >
+      <div
+        class="p-4 flex items-center gap-2 font-semibold h-14 border-b border-border lg:border-none"
+      >
+        <div
+          class="w-6 h-6 bg-primary text-background rounded-full flex items-center justify-center text-xs font-bold"
+        >
+          A
+        </div>
+        <span>Acme Inc.</span>
+        <button
+          onclick="toggleSidebar()"
+          class="ml-auto lg:hidden text-muted hover:text-primary"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <nav class="flex-1 px-2 space-y-1 overflow-y-auto mt-4">
+        <a
+          href="dashboard.html"
+          class="flex items-center gap-2 px-2 py-1.5 text-sm text-muted hover:text-primary hover:bg-surface rounded-md transition"
+        >
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Dashboard
+        </a>
+        <a
+          href="table.html"
+          class="flex items-center gap-2 px-2 py-1.5 text-sm text-muted hover:text-primary hover:bg-surface rounded-md transition"
+        >
+          <i data-lucide="table" class="w-4 h-4"></i> Data Table
+        </a>
+        <a
+          href="components.html"
+          class="flex items-center gap-2 px-2 py-1.5 text-sm text-muted hover:text-primary hover:bg-surface rounded-md transition"
+        >
+          <i data-lucide="component" class="w-4 h-4"></i> Components
+        </a>
+        <a
+          href="#"
+          class="flex items-center gap-2 px-2 py-1.5 text-sm bg-surface text-primary rounded-md font-medium"
+        >
+          <i data-lucide="copy" class="w-4 h-4"></i> Modals
+        </a>
+      </nav>
+
+      <div class="p-4 border-t border-border mt-auto">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-zinc-700 overflow-hidden">
+            <img src="https://github.com/shadcn.png" alt="User" />
+          </div>
+          <div class="flex flex-col">
+            <span class="text-sm font-medium">shadcn</span>
+            <span class="text-xs text-muted">m@example.com</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col overflow-hidden w-full">
+      <header
+        class="h-14 border-b border-border flex items-center justify-between px-4 lg:px-6 bg-background/95 backdrop-blur sticky top-0 z-30"
+      >
+        <div class="flex items-center gap-4">
+          <button
+            onclick="toggleSidebar()"
+            class="lg:hidden text-muted hover:text-primary focus:outline-none"
+          >
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+          <h1 class="font-semibold text-lg">Modals</h1>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-4">
+          <button
+            onclick="toggleTheme()"
+            class="rounded-md w-9 h-9 flex items-center justify-center hover:bg-surface text-muted hover:text-primary transition-colors"
+          >
+            <i
+              id="theme-icon"
+              data-lucide="sun"
+              class="w-5 h-5 hidden dark:block"
+            ></i>
+            <i
+              id="theme-icon-moon"
+              data-lucide="moon"
+              class="w-5 h-5 block dark:hidden"
+            ></i>
+          </button>
+
+          <div class="relative">
+            <button
+              onclick="toggleNotifMenu()"
+              class="relative rounded-md w-9 h-9 flex items-center justify-center hover:bg-surface text-muted hover:text-primary transition-colors"
+            >
+              <i data-lucide="bell" class="w-5 h-5"></i>
+              <span
+                class="absolute top-2.5 right-2.5 h-2 w-2 rounded-full bg-red-600 border border-background"
+              ></span>
+            </button>
+            <div
+              id="notif-dropdown"
+              class="dropdown-content absolute right-0 mt-2 w-80 rounded-md border border-border bg-background shadow-lg z-50 overflow-hidden"
+            >
+              <div
+                class="flex items-center justify-between px-4 py-3 border-b border-border bg-surface/50"
+              >
+                <span class="text-sm font-semibold">Notifications</span>
+              </div>
+              <div class="p-4 text-sm text-muted text-center">
+                No new notifications
+              </div>
+            </div>
+          </div>
+
+          <div class="relative ml-2">
+            <button
+              onclick="toggleProfileMenu()"
+              class="relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border border-border"
+            >
+              <img
+                src="https://github.com/shadcn.png"
+                alt="Avatar"
+                class="h-full w-full object-cover"
+              />
+            </button>
+            <div
+              id="profile-dropdown"
+              class="dropdown-content absolute right-0 mt-2 w-56 rounded-md border border-border bg-background shadow-lg py-1 z-50"
+            >
+              <div
+                class="px-2 py-1.5 text-sm font-semibold border-b border-border mb-1"
+              >
+                My Account
+              </div>
+              <a
+                href="#"
+                class="flex items-center px-2 py-1.5 text-sm hover:bg-surface rounded-sm mx-1"
+                >Profile</a
+              >
+              <div class="border-t border-border my-1"></div>
+              <a
+                href="login.html"
+                class="flex items-center px-2 py-1.5 text-sm text-red-500 hover:bg-surface rounded-sm mx-1"
+                >Log out</a
+              >
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div
+        class="flex-1 overflow-y-auto p-6 md:p-10 flex flex-col items-center justify-center"
+      >
+        <div
+          class="text-center space-y-4 max-w-lg border border-border rounded-xl p-10 bg-surface/20"
+        >
+          <h1 class="text-2xl font-bold">Modal Examples</h1>
+          <p class="text-muted">
+            Click the buttons below to trigger the modals.
+          </p>
+
+          <div class="flex gap-4 justify-center pt-4">
+            <button
+              onclick="openModal('modal-edit')"
+              class="inline-flex items-center justify-center rounded-md text-sm font-medium bg-primary text-background hover:bg-primary/90 h-10 px-4 py-2"
+            >
+              Open Form Modal
+            </button>
+
+            <button
+              onclick="openModal('modal-delete')"
+              class="inline-flex items-center justify-center rounded-md text-sm font-medium bg-red-900 text-white hover:bg-red-800 h-10 px-4 py-2"
+            >
+              Open Delete Modal
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div
+      id="modal-edit-backdrop"
+      class="modal-backdrop fixed inset-0 z-50 bg-black/80"
+      onclick="closeModal('modal-edit')"
+    ></div>
+    <div
+      id="modal-edit"
+      class="modal-content fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border border-border bg-background p-6 shadow-lg duration-200 sm:rounded-lg"
+    >
+      <div class="flex flex-col space-y-1.5 text-center sm:text-left">
+        <h2 class="text-lg font-semibold leading-none tracking-tight">
+          Edit profile
+        </h2>
+        <p class="text-sm text-muted">
+          Make changes to your profile here. Click save when you're done.
+        </p>
+      </div>
+
+      <div class="grid gap-4 py-4">
+        <div class="grid grid-cols-4 items-center gap-4">
+          <label for="name" class="text-right text-sm font-medium">Name</label>
+          <input
+            id="name"
+            value="Pedro Duarte"
+            class="col-span-3 flex h-10 w-full rounded-md border border-border bg-transparent px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
+          />
+        </div>
+        <div class="grid grid-cols-4 items-center gap-4">
+          <label for="username" class="text-right text-sm font-medium"
+            >Username</label
+          >
+          <input
+            id="username"
+            value="@peduarte"
+            class="col-span-3 flex h-10 w-full rounded-md border border-border bg-transparent px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
+          />
+        </div>
+      </div>
+
+      <div
+        class="flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2 gap-2 sm:gap-0"
+      >
+        <button
+          onclick="closeModal('modal-edit')"
+          class="inline-flex items-center justify-center rounded-md text-sm font-medium border border-border hover:bg-surface h-10 px-4 py-2 transition"
+        >
+          Cancel
+        </button>
+        <button
+          onclick="closeModal('modal-edit')"
+          class="inline-flex items-center justify-center rounded-md text-sm font-medium bg-primary text-background hover:bg-primary/90 h-10 px-4 py-2 transition"
+        >
+          Save changes
+        </button>
+      </div>
+
+      <button
+        onclick="closeModal('modal-edit')"
+        class="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none"
+      >
+        <i data-lucide="x" class="h-4 w-4"></i>
+        <span class="sr-only">Close</span>
+      </button>
+    </div>
+
+    <div
+      id="modal-delete-backdrop"
+      class="modal-backdrop fixed inset-0 z-50 bg-black/80"
+      onclick="closeModal('modal-delete')"
+    ></div>
+    <div
+      id="modal-delete"
+      class="modal-content fixed left-[50%] top-[50%] z-50 grid w-full max-w-md translate-x-[-50%] translate-y-[-50%] gap-4 border border-border bg-background p-6 shadow-lg duration-200 sm:rounded-lg"
+    >
+      <div class="flex flex-col space-y-1.5 text-center sm:text-left">
+        <h2 class="text-lg font-semibold leading-none tracking-tight">
+          Are you absolutely sure?
+        </h2>
+        <p class="text-sm text-muted">
+          This action cannot be undone. This will permanently delete your
+          account and remove your data from our servers.
+        </p>
+      </div>
+
+      <div
+        class="flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2 gap-2 sm:gap-0 mt-2"
+      >
+        <button
+          onclick="closeModal('modal-delete')"
+          class="inline-flex items-center justify-center rounded-md text-sm font-medium border border-border hover:bg-surface h-10 px-4 py-2 transition"
+        >
+          Cancel
+        </button>
+        <button
+          onclick="closeModal('modal-delete')"
+          class="inline-flex items-center justify-center rounded-md text-sm font-medium bg-red-600 text-white hover:bg-red-700 h-10 px-4 py-2 transition"
+        >
+          Continue
+        </button>
+      </div>
+    </div>
+
+    <script>
+      lucide.createIcons();
+
+      // === 1. SIDEBAR & THEME & DROPDOWN LOGIC ===
+      function toggleSidebar() {
+        const sidebar = document.getElementById("sidebar");
+        const overlay = document.getElementById("sidebar-overlay");
+        if (sidebar.classList.contains("-translate-x-full")) {
+          sidebar.classList.remove("-translate-x-full");
+          overlay.classList.remove("hidden");
+        } else {
+          sidebar.classList.add("-translate-x-full");
+          overlay.classList.add("hidden");
+        }
+      }
+
+      function toggleTheme() {
+        const html = document.documentElement;
+        html.classList.toggle("dark");
+        if (html.classList.contains("dark")) {
+          localStorage.setItem("theme", "dark");
+        } else {
+          localStorage.setItem("theme", "light");
+        }
+      }
+      if (localStorage.getItem("theme") === "light") {
+        document.documentElement.classList.remove("dark");
+      }
+
+      function toggleNotifMenu() {
+        document.getElementById("profile-dropdown").classList.remove("show");
+        document.getElementById("notif-dropdown").classList.toggle("show");
+      }
+      function toggleProfileMenu() {
+        document.getElementById("notif-dropdown").classList.remove("show");
+        document.getElementById("profile-dropdown").classList.toggle("show");
+      }
+      window.addEventListener("click", function (e) {
+        const notifDropdown = document.getElementById("notif-dropdown");
+        const profileDropdown = document.getElementById("profile-dropdown");
+        const notifBtn = e.target.closest(
+          'button[onclick="toggleNotifMenu()"]'
+        );
+        const profileBtn = e.target.closest(
+          'button[onclick="toggleProfileMenu()"]'
+        );
+
+        if (
+          notifDropdown.classList.contains("show") &&
+          !notifBtn &&
+          !notifDropdown.contains(e.target)
+        ) {
+          notifDropdown.classList.remove("show");
+        }
+        if (
+          profileDropdown.classList.contains("show") &&
+          !profileBtn &&
+          !profileDropdown.contains(e.target)
+        ) {
+          profileDropdown.classList.remove("show");
+        }
+      });
+
+      // === 2. MODAL LOGIC ===
+      function openModal(modalId) {
+        const modal = document.getElementById(modalId);
+        const backdrop = document.getElementById(modalId + "-backdrop");
+
+        modal.style.display = "grid";
+        backdrop.style.display = "block";
+
+        setTimeout(() => {
+          backdrop.classList.add("show");
+          modal.classList.add("show");
+        }, 10);
+      }
+
+      function closeModal(modalId) {
+        const modal = document.getElementById(modalId);
+        const backdrop = document.getElementById(modalId + "-backdrop");
+
+        backdrop.classList.remove("show");
+        modal.classList.remove("show");
+
+        setTimeout(() => {
+          modal.style.display = "none";
+          backdrop.style.display = "none";
+        }, 200);
+      }
+
+      // Initialize: Hide modals on load
+      document.addEventListener("DOMContentLoaded", () => {
+        document
+          .querySelectorAll(".modal-content")
+          .forEach((el) => (el.style.display = "none"));
+        document
+          .querySelectorAll(".modal-backdrop")
+          .forEach((el) => (el.style.display = "none"));
+      });
+    </script>
+  </body>
+</html>
